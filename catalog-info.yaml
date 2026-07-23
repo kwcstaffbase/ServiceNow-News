@@ -1,0 +1,31 @@
+apiVersion: backstage.io/v1alpha1
+kind: Resource
+metadata:
+  name: news-central-servicenow-postgres
+  description: PostgreSQL database for News Central for ServiceNow
+spec:
+  type: database
+  owner: cs-tech
+  lifecycle: production
+
+---
+
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: news-central-servicenow
+  title: News Central for ServiceNow
+  description: Serves published Staffbase News to a ServiceNow Employee Center widget via a token-gated read API (no sync)
+  annotations:
+    github.com/project-slug: Staffbase/news-central-servicenow
+    backstage.io/techdocs-ref: dir:.
+spec:
+  type: service
+  lifecycle: production
+  owner: cs-tech
+  consumesApis:
+    - users-api
+    - plugin-installations-api
+  dependsOn:
+    - component:users
+    - resource:news-central-servicenow-postgres

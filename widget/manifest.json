@@ -1,0 +1,14 @@
+{
+  "flag": {
+    "protected": true,
+    "title": "News Central (preview)",
+    "description": "Optional in-Staffbase preview of the news feed the ServiceNow Employee Center widget consumes. The live widget is a separate ServiceNow scoped app."
+  },
+  "bundles": [
+    {
+      "module": "staffbase.news-central-servicenow-widget.min.js",
+      "tagNames": ["news-central-servicenow-widget"],
+      "attributes": ["installation_id"]
+    }
+  ]
+}
